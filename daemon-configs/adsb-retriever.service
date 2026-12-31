@@ -4,7 +4,7 @@ RequiresMountsFor=/mnt/tracker-data
 
 [Service]
 Type=oneshot
-ExecStart=/home/jackson/adsb-collector/scripts/startCollector.sh
+ExecStart=/home/jackson/adsb-collector/scripts/startRetriever.sh
 TimeoutStartSec=8
 User=jackson
 Group=jackson

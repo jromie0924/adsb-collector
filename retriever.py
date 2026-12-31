@@ -8,7 +8,7 @@ from collectorHelpers.dataRetriever import DataRetriever
 
 if __name__ == "__main__":
   log_file = f"{config.TARGET_DIR}/logs/retriever/adsb-retriever.log"
-  setup.init_logger(log_file=log_file)
+  setup.init_logger(log_file=log_file, backupCount=5)
   logger = logging.getLogger(config.APP_NAME)
   
   logger.info("Performing a system check...")

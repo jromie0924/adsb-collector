@@ -6,7 +6,7 @@ import os
 import sys
 
 
-def init_logger(log_file: str):
+def init_logger(log_file: str, backupCount=30):
   logger = logging.getLogger(config.APP_NAME)
   logger.setLevel(config.LOGGER_LEVEL)
   
@@ -18,7 +18,7 @@ def init_logger(log_file: str):
   stream_handler = logging.StreamHandler(sys.stdout)
   stream_handler.setFormatter(formatter)
   
-  file_handler = TimedRotatingFileHandler(log_file, when='midnight', interval=1, backupCount=30)
+  file_handler = TimedRotatingFileHandler(log_file, when='midnight', interval=1, backupCount=backupCount)
   file_handler.setFormatter(formatter)
   
   logger.addHandler(file_handler)
