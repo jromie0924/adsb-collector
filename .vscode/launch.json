@@ -11,6 +11,13 @@
       "request": "launch",
       "program": "collector.py",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Data Aggregator",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "aggregator.py",
+      "console": "integratedTerminal"
     }
   ]
 }
