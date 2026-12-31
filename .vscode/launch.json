@@ -6,10 +6,10 @@
   "configurations": [
 
     {
-      "name": "Data Collector",
+      "name": "Data Retriever",
       "type": "debugpy",
       "request": "launch",
-      "program": "collector.py",
+      "program": "retriever.py",
       "console": "integratedTerminal"
     },
     {
