@@ -1,6 +1,5 @@
 import config
 import logging
-import os
 import setup
 import sys
 

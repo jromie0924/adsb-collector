@@ -5,7 +5,6 @@ import os
 import pyarrow as pa
 import pyarrow.parquet as pq
 import re
-import sys
 
 from datetime import datetime, timezone
 from pathlib import Path
