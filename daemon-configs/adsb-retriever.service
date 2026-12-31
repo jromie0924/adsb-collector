@@ -1,0 +1,10 @@
+[Unit]
+Description=ADS-B Data Retriever
+RequiresMountsFor=/mnt/tracker-data
+
+[Service]
+Type=oneshot
+ExecStart=/home/jackson/adsb-collector/scripts/startCollector.sh
+TimeoutStartSec=8
+User=jackson
+Group=jackson

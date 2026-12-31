@@ -1,0 +1,10 @@
+[Unit]
+Description=ADS-B Data Aggregator
+RequiresMountsFor=/mnt/tracker-data
+
+[Service]
+Type=oneshot
+ExecStart=/home/jackson/adsb-collector/scripts/startAggregator.sh
+TimeoutStartSec=8
+User=jackson
+Group=jackson

@@ -1,0 +1,9 @@
+[Unit]
+Description=Run ADS-B collector every 10 seconds
+
+[Timer]
+OnCalendar=*:*:0/10
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
