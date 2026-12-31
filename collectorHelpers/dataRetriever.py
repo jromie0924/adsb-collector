@@ -32,7 +32,7 @@ class DataRetriever:
     
     timestamp_utc = datetime.fromtimestamp(data.get("now"), tz=timezone.utc)
     timestamp_local = timestamp_utc.astimezone(ZoneInfo(config.TIMEZONE)) # convert to configured local time.
-    timestamp_formatted = timestamp_local.strftime("%Y-%m-%dT%H:%M:%S-%Z") # Year-Month-DayTHour:Minute:Second-TimeZone
+    timestamp_formatted = timestamp_local.strftime("%Y%m%dT%H%M%S") # Year-Month-DayTHour:Minute:Second
     
     filename = f"{timestamp_formatted}_data.json"
     dirname = f"{config.TARGET_DIR}/raw"

@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 
 logger = logging.getLogger(config.APP_NAME)
-file_pattern = r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}-[A-Z]+_data\.json$' # yyyy-mm-ddTHH:MM:SS-TZ_data.json
+file_pattern = r'^\d{4}\d{2}\d{2}T\d{2}\d{2}\d{2}_data\.json$' # yyyymmddTHHMMSS_data.json
 
 class DataAggregator:
   def __init__(self):
@@ -25,7 +25,7 @@ class DataAggregator:
   def convert_timestamp_to_local_string(ts: float) -> str:
     utc = datetime.fromtimestamp(ts, tz=timezone.utc)
     local = utc.astimezone(ZoneInfo(config.TIMEZONE))
-    return local.strftime("%Y-%m-%dT%H:%M:%S")
+    return local.strftime("%Y%m%dT%H%M%S")
   
   @staticmethod
   def compress_directory(dir_path: Path):
@@ -77,22 +77,22 @@ class DataAggregator:
         new_path = old_path.with_name(f"{old_path.name}.error")
         old_path.rename(new_path)
       
-    
-    start_ts = DataAggregator.convert_timestamp_to_local_string(min_time)
-    end_ts = DataAggregator.convert_timestamp_to_local_string(max_time)
-    
-    new_dir = Path(f"{str(temp_dir.resolve().parent)}/{start_ts}__{end_ts}")
-    temp_dir.rename(new_dir)
-    
-    self.compress_directory(new_dir)
-    
-    filename = f"{config.TARGET_DIR}/aggregated/{start_ts}__{end_ts}_aggregated.parquet"
-    directory = os.path.dirname(filename)
-    os.makedirs(directory, exist_ok=True)
-    table = pa.Table.from_pylist(data_rows)
-    
-    try:
-      pq.write_table(table, filename, compression="zstd")
-    except Exception:
-      logger.error("Failed to write table to file.", exc_info=True)
-      return
+    if len(self.files):
+      start_ts = DataAggregator.convert_timestamp_to_local_string(min_time)
+      end_ts = DataAggregator.convert_timestamp_to_local_string(max_time)
+      
+      new_dir = Path(f"{str(temp_dir.resolve().parent)}/{start_ts}__{end_ts}")
+      temp_dir.rename(new_dir)
+      
+      self.compress_directory(new_dir)
+      
+      filename = f"{config.TARGET_DIR}/aggregated/{start_ts}__{end_ts}_aggregated.parquet"
+      directory = os.path.dirname(filename)
+      os.makedirs(directory, exist_ok=True)
+      table = pa.Table.from_pylist(data_rows)
+      
+      try:
+        pq.write_table(table, filename, compression="zstd")
+      except Exception:
+        logger.error("Failed to write table to file.", exc_info=True)
+        return
