@@ -5,6 +5,6 @@ RequiresMountsFor=/mnt/tracker-data
 [Service]
 Type=oneshot
 ExecStart=/home/jackson/adsb-collector/scripts/startAggregator.sh
-TimeoutStartSec=8
+TimeoutStartSec=5min
 User=jackson
 Group=jackson
