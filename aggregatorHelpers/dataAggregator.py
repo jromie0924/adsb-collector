@@ -56,6 +56,7 @@ class DataAggregator:
     temp_dir = Path(f"{config.TARGET_DIR}/raw/.temp")
     os.makedirs(str(temp_dir.resolve()), exist_ok=True)
     for filename in self.files:
+      error = False
       try:
         with open(filename, 'r') as file:
           old_path = Path(file.name)
@@ -68,7 +69,6 @@ class DataAggregator:
             min_time = timestamp
       except Exception:
         logger.error(f"Failed to load file: {filename}", exc_info=True)
-        error = True
       
       # Move or rename file so it's not processed again.
       if not error:
@@ -76,6 +76,7 @@ class DataAggregator:
       else:
         new_path = old_path.with_name(f"{old_path.name}.error")
         old_path.rename(new_path)
+        error = False
       
     if len(self.files):
       start_ts = DataAggregator.convert_timestamp_to_local_string(min_time)
