@@ -14,6 +14,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 
+'''
+TODO:
+Filter out aircraft with alt_baro set to "ground" to prevent from breaking the parquet schema.
+'''
+
 logger = logging.getLogger(config.APP_NAME)
 file_pattern = r'^\d{4}\d{2}\d{2}T\d{2}\d{2}\d{2}_data\.json$' # yyyymmddTHHMMSS_data.json
 
